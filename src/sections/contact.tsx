@@ -50,9 +50,9 @@ export function Contact() {
                       href={c.href}
                       target={c.href.startsWith("http") ? "_blank" : undefined}
                       rel="noreferrer"
-                      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30"
+                      className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-card hover:shadow-card"
                     >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-accent/15 to-secondary/15 text-accent">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-gradient-to-br from-accent-soft to-secondary-soft text-accent">
                         <c.icon className="h-5 w-5" />
                       </span>
                       <span className="min-w-0 flex-1">

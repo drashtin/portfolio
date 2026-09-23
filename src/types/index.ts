@@ -30,6 +30,15 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
+export interface ProcessStep {
+  /** Zero-padded ordinal shown as the step badge, e.g. "01". */
+  step: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  accent: "accent" | "secondary";
+}
+
 export interface ExperienceItem {
   company: string;
   role: string;

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent/50 focus:bg-white/[0.05] focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent/60 focus:bg-card focus:ring-2 focus:ring-accent/20";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -52,7 +52,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="name" className="text-sm font-medium text-foreground/90">
+          <label htmlFor="name" className="text-sm font-medium text-foreground">
             Name
           </label>
           <input
@@ -65,7 +65,7 @@ export function ContactForm() {
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium text-foreground/90">
+          <label htmlFor="email" className="text-sm font-medium text-foreground">
             Email
           </label>
           <input
@@ -80,7 +80,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="subject" className="text-sm font-medium text-foreground/90">
+        <label htmlFor="subject" className="text-sm font-medium text-foreground">
           Subject
         </label>
         <input
@@ -93,7 +93,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="message" className="text-sm font-medium text-foreground/90">
+        <label htmlFor="message" className="text-sm font-medium text-foreground">
           Message
         </label>
         <textarea
@@ -130,7 +130,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300"
+            className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
           >
             <CheckCircle2 className="h-4 w-4" />
             Thanks! Your message has been received — I&apos;ll reply soon.
@@ -141,7 +141,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300"
+            className="flex items-center gap-2 rounded-xl border border-red-500/25 bg-red-50 px-4 py-3 text-sm text-red-700"
           >
             <AlertCircle className="h-4 w-4" />
             {error}

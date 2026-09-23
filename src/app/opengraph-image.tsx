@@ -17,9 +17,9 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#020617",
+          background: "#FFFFFF",
           backgroundImage:
-            "radial-gradient(circle at 20% 20%, rgba(56,189,248,0.25), transparent 45%), radial-gradient(circle at 85% 80%, rgba(139,92,246,0.28), transparent 45%)",
+            "radial-gradient(circle at 20% 20%, rgba(3,105,161,0.14), transparent 45%), radial-gradient(circle at 85% 80%, rgba(124,58,237,0.14), transparent 45%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,7 +28,7 @@ export default function OgImage() {
             display: "flex",
             alignItems: "center",
             gap: "16px",
-            color: "#38BDF8",
+            color: "#0369A1",
             fontSize: 26,
             fontWeight: 600,
             letterSpacing: "0.18em",
@@ -40,7 +40,7 @@ export default function OgImage() {
               width: 14,
               height: 14,
               borderRadius: 999,
-              background: "#38BDF8",
+              background: "#0369A1",
             }}
           />
           {profile.title}
@@ -52,7 +52,7 @@ export default function OgImage() {
             marginTop: 28,
             fontSize: 92,
             fontWeight: 800,
-            color: "#F8FAFC",
+            color: "#0F172A",
             lineHeight: 1.05,
           }}
         >
@@ -64,7 +64,7 @@ export default function OgImage() {
             display: "flex",
             marginTop: 28,
             fontSize: 34,
-            color: "#94A3B8",
+            color: "#475569",
             maxWidth: 900,
             lineHeight: 1.35,
           }}
@@ -79,7 +79,7 @@ export default function OgImage() {
             alignItems: "center",
             gap: 24,
             fontSize: 28,
-            color: "#F8FAFC",
+            color: "#0F172A",
           }}
         >
           <div
@@ -87,13 +87,13 @@ export default function OgImage() {
               display: "flex",
               padding: "10px 26px",
               borderRadius: 999,
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "#F8FAFC",
+              border: "1px solid #E2E8F0",
             }}
           >
             {profile.domain}
           </div>
-          <div style={{ display: "flex", color: "#94A3B8" }}>
+          <div style={{ display: "flex", color: "#475569" }}>
             {profile.location}
           </div>
         </div>

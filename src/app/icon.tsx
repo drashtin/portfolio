@@ -17,9 +17,9 @@ export default function Icon() {
           justifyContent: "center",
           fontSize: 40,
           fontWeight: 800,
-          color: "#020617",
+          color: "#FFFFFF",
           borderRadius: 16,
-          background: "linear-gradient(135deg, #38BDF8, #8B5CF6)",
+          background: "linear-gradient(135deg, #0369A1, #7C3AED)",
           fontFamily: "sans-serif",
         }}
       >

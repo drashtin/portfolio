@@ -74,7 +74,7 @@ export function About() {
           >
             <motion.p
               variants={fadeUp}
-              className="text-pretty text-lg leading-relaxed text-foreground/90"
+              className="text-pretty text-lg leading-relaxed text-foreground/85"
             >
               {profile.summary}
             </motion.p>
@@ -100,7 +100,7 @@ export function About() {
               ].map((item) => (
                 <div
                   key={item.k}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                  className="rounded-xl border border-border bg-card px-4 py-3 shadow-card"
                 >
                   <p className="text-xs uppercase tracking-wide text-muted">
                     {item.k}
@@ -123,8 +123,8 @@ export function About() {
           >
             {pillars.map((p) => (
               <motion.div key={p.title} variants={fadeUp}>
-                <Card className="group h-full p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30">
-                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-accent/15 to-secondary/15 text-accent transition-transform duration-300 group-hover:scale-110">
+                <Card className="group h-full p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lift">
+                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-gradient-to-br from-accent-soft to-secondary-soft text-accent transition-transform duration-300 group-hover:scale-110">
                     <p.icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-semibold text-foreground">{p.title}</h3>

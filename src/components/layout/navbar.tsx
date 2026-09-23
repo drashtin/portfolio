@@ -27,7 +27,7 @@ export function Navbar() {
         className={cn(
           "flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500",
           scrolled
-            ? "border-white/10 bg-surface/70 shadow-card backdrop-blur-xl"
+            ? "border-border bg-card/80 shadow-card backdrop-blur-xl"
             : "border-transparent bg-transparent",
         )}
       >
@@ -45,7 +45,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const id = link.href.replace("#", "");
             const isActive = active === id;
@@ -63,7 +63,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                      className="absolute inset-0 -z-10 rounded-full bg-subtle"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -74,7 +74,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button asChild size="sm" variant="primary">
             <a href="#contact">Let&apos;s talk</a>
           </Button>
@@ -83,7 +83,7 @@ export function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-foreground md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-card lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -99,7 +99,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-4 top-[4.5rem] z-50 rounded-2xl border border-white/10 bg-surface/95 p-3 shadow-card backdrop-blur-xl md:hidden"
+            className="absolute inset-x-4 top-[4.5rem] z-50 rounded-2xl border border-border bg-card/95 p-3 shadow-lift backdrop-blur-xl lg:hidden"
           >
             <ul className="flex flex-col">
               {navLinks.map((link) => (
@@ -107,7 +107,7 @@ export function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                    className="block rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-foreground"
                   >
                     {link.label}
                   </a>

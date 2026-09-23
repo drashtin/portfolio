@@ -39,8 +39,8 @@ export function Skills() {
                         className={cn(
                           "flex h-11 w-11 items-center justify-center rounded-xl border",
                           isAccent
-                            ? "border-accent/30 bg-accent/10 text-accent"
-                            : "border-secondary/30 bg-secondary/10 text-secondary",
+                            ? "border-accent/20 bg-accent-soft text-accent"
+                            : "border-secondary/20 bg-secondary-soft text-secondary",
                         )}
                       >
                         <cat.icon className="h-5 w-5" />
@@ -64,7 +64,7 @@ export function Skills() {
                               {skill.level}
                             </span>
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-subtle">
                             <motion.div
                               initial={{ width: 0 }}
                               whileInView={{ width: `${skill.proficiency}%` }}
@@ -76,8 +76,8 @@ export function Skills() {
                               className={cn(
                                 "h-full rounded-full",
                                 isAccent
-                                  ? "bg-gradient-to-r from-accent to-sky-300"
-                                  : "bg-gradient-to-r from-secondary to-fuchsia-300",
+                                  ? "bg-gradient-to-r from-accent to-sky-400"
+                                  : "bg-gradient-to-r from-secondary to-fuchsia-400",
                               )}
                             />
                           </div>

@@ -1,7 +1,9 @@
 import type { Config } from "tailwindcss";
 
+/** Reads a CSS custom property holding `R G B` channels, alpha-modifier aware. */
+const token = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
-  darkMode: "class",
   content: [
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
@@ -17,19 +19,27 @@ const config: Config = {
     },
     extend: {
       colors: {
-        background: "#020617",
-        surface: "#0F172A",
+        /** Page canvas — pure white. */
+        background: token("--background"),
+        /** Tinted panel behind cards and rails. */
+        surface: token("--surface"),
+        /** Raised card surface. */
+        card: token("--card"),
+        /** Quiet fill for meters, tracks and hover states. */
+        subtle: token("--subtle"),
+        foreground: token("--foreground"),
+        muted: token("--muted"),
+        border: token("--border"),
         accent: {
-          DEFAULT: "#38BDF8",
-          foreground: "#020617",
+          DEFAULT: token("--accent"),
+          foreground: token("--accent-foreground"),
+          soft: token("--accent-soft"),
         },
         secondary: {
-          DEFAULT: "#8B5CF6",
-          foreground: "#F8FAFC",
+          DEFAULT: token("--secondary"),
+          foreground: token("--secondary-foreground"),
+          soft: token("--secondary-soft"),
         },
-        foreground: "#F8FAFC",
-        muted: "#94A3B8",
-        border: "rgba(148, 163, 184, 0.12)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -41,15 +51,19 @@ const config: Config = {
         "2xl": "2rem",
       },
       boxShadow: {
-        glow: "0 0 60px -15px rgba(56, 189, 248, 0.45)",
-        "glow-violet": "0 0 60px -15px rgba(139, 92, 246, 0.45)",
-        card: "0 8px 40px -12px rgba(2, 6, 23, 0.8)",
+        /** Resting elevation for cards on a light canvas. */
+        card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.25)",
+        /** Hover elevation — lifts without muddying the white. */
+        lift: "0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px -24px rgba(15, 23, 42, 0.3)",
+        /** Tinted lift used by accent buttons and highlighted cards. */
+        glow: "0 10px 30px -12px rgba(3, 105, 161, 0.4)",
+        "glow-violet": "0 10px 30px -12px rgba(124, 58, 237, 0.45)",
       },
       backgroundImage: {
         "grid-pattern":
-          "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px)",
         "radial-accent":
-          "radial-gradient(circle at center, rgba(56,189,248,0.18), transparent 70%)",
+          "radial-gradient(circle at center, rgba(56,189,248,0.10), transparent 70%)",
       },
       keyframes: {
         "fade-in": {

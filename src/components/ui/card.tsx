@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** Glassmorphism card surface used across sections. */
+/** Raised card surface used across sections. */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "relative overflow-hidden rounded-2xl border border-white/10 bg-surface/60 backdrop-blur-xl shadow-card",
+      "relative overflow-hidden rounded-2xl border border-border bg-card shadow-card",
       className,
     )}
     {...props}

@@ -35,7 +35,7 @@ export function ProjectModal({ project, onClose }: Props) {
           onClick={onClose}
           className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
         >
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-md" />
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-md" />
 
           <motion.div
             role="dialog"
@@ -46,14 +46,14 @@ export function ProjectModal({ project, onClose }: Props) {
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-surface/95 shadow-card backdrop-blur-xl"
+            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card shadow-lift"
           >
             {/* header band */}
-            <div className="relative h-32 overflow-hidden bg-gradient-to-br from-accent/25 via-surface to-secondary/20">
+            <div className="relative h-32 overflow-hidden border-b border-border bg-gradient-to-br from-accent-soft via-surface to-secondary-soft">
               <div className="absolute inset-0 bg-grid-pattern bg-[size:24px_24px] opacity-40" />
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-background/60 text-foreground backdrop-blur-md transition-colors hover:bg-background"
+                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card/80 text-muted shadow-card backdrop-blur-md transition-colors hover:bg-card hover:text-foreground"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function ProjectModal({ project, onClose }: Props) {
                   {project.features.map((f) => (
                     <li
                       key={f}
-                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-foreground/90"
+                      className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground/85"
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
                       {f}

@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Premium developer portfolio of Drashtin Navadiya, MERN Stack Developer.",
     start_url: "/",
     display: "standalone",
-    background_color: "#020617",
-    theme_color: "#020617",
+    background_color: "#FFFFFF",
+    theme_color: "#FFFFFF",
     icons: [{ src: "/icon", sizes: "any", type: "image/png" }],
   };
 }

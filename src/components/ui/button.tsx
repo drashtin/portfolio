@@ -9,12 +9,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-accent text-accent-foreground shadow-glow hover:shadow-[0_0_70px_-10px_rgba(56,189,248,0.65)] hover:-translate-y-0.5",
+          "bg-accent text-accent-foreground shadow-glow hover:bg-sky-800 hover:shadow-[0_16px_38px_-12px_rgba(3,105,161,0.55)] hover:-translate-y-0.5",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-glow-violet hover:-translate-y-0.5",
+          "bg-secondary text-secondary-foreground shadow-glow-violet hover:bg-violet-700 hover:-translate-y-0.5",
         outline:
-          "border border-white/15 bg-white/5 text-foreground backdrop-blur-md hover:border-accent/50 hover:bg-white/10 hover:-translate-y-0.5",
-        ghost: "text-muted hover:text-foreground hover:bg-white/5",
+          "border border-border bg-card text-foreground shadow-card hover:border-accent/40 hover:bg-accent/[0.04] hover:text-accent hover:-translate-y-0.5",
+        ghost: "text-muted hover:bg-subtle hover:text-foreground",
       },
       size: {
         default: "h-11 px-6",

@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-white/10 bg-surface/40 backdrop-blur-xl">
+    <footer className="relative border-t border-border bg-surface">
       <div className="container py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand */}
@@ -33,7 +33,7 @@ export function Footer() {
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:text-accent"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-muted shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:text-accent"
                 >
                   <s.icon className="h-5 w-5" />
                 </a>
@@ -81,19 +81,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
           <div className="flex flex-col items-center gap-1 sm:items-start">
             <p className="text-sm text-muted">
               © {year} {profile.name}. All rights reserved.
             </p>
-            <p className="flex items-center gap-1.5 text-xs text-muted/60">
+            <p className="flex items-center gap-1.5 text-xs text-muted">
               Built with <Heart className="h-3 w-3 text-secondary" /> using
               Next.js & Tailwind
             </p>
           </div>
           <a
             href="#top"
-            className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-muted transition-all duration-300 hover:border-accent/30 hover:text-accent"
+            className="group flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted shadow-card transition-all duration-300 hover:border-accent/30 hover:text-accent"
           >
             Back to top
             <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />

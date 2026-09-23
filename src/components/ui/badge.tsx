@@ -8,10 +8,10 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-white/10 bg-white/5 text-muted backdrop-blur-sm hover:text-foreground",
-        accent: "border-accent/30 bg-accent/10 text-accent",
-        secondary: "border-secondary/30 bg-secondary/10 text-secondary",
-        solid: "border-transparent bg-white/10 text-foreground",
+          "border-border bg-surface text-muted hover:border-accent/30 hover:text-accent",
+        accent: "border-accent/25 bg-accent-soft text-accent",
+        secondary: "border-secondary/25 bg-secondary-soft text-secondary",
+        solid: "border-transparent bg-subtle text-foreground",
       },
     },
     defaultVariants: { variant: "default" },

@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sections = [
     "",
     "#about",
+    "#process",
     "#skills",
     "#experience",
     "#projects",

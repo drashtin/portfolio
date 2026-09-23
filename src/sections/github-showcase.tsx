@@ -55,7 +55,7 @@ export function GitHubShowcase({ data }: { data: GitHubData }) {
             <motion.div variants={fadeUp}>
               <SpotlightCard className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-accent/20 to-secondary/20 text-accent">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-secondary-soft text-accent">
                     <Github className="h-7 w-7" />
                   </div>
                   <div className="min-w-0">
@@ -82,7 +82,7 @@ export function GitHubShowcase({ data }: { data: GitHubData }) {
                   {stats.map((s) => (
                     <div
                       key={s.label}
-                      className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
+                      className="rounded-xl border border-border bg-surface p-3"
                     >
                       <s.icon className="h-4 w-4 text-accent" />
                       <p className="mt-2 text-lg font-bold text-foreground">
@@ -112,7 +112,7 @@ export function GitHubShowcase({ data }: { data: GitHubData }) {
                           {lang.percentage}%
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-subtle">
                         <motion.div
                           initial={{ width: 0 }}
                           whileInView={{ width: `${lang.percentage}%` }}
@@ -150,7 +150,7 @@ export function GitHubShowcase({ data }: { data: GitHubData }) {
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex h-full flex-col rounded-2xl border border-white/10 bg-surface/60 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow"
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lift"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-2 font-mono text-sm font-semibold text-foreground">
@@ -191,7 +191,7 @@ export function GitHubShowcase({ data }: { data: GitHubData }) {
         </div>
 
         {data.source === "fallback" && (
-          <p className="mt-6 text-center text-xs text-muted/60">
+          <p className="mt-6 text-center text-xs text-muted">
             Showing curated highlights — live GitHub data temporarily unavailable.
           </p>
         )}

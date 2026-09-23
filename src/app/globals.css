@@ -3,8 +3,29 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Light design tokens. Every colour on the site resolves through one of
+   * these — components never hardcode a hex. Values are `R G B` channels so
+   * Tailwind's alpha modifiers (`bg-accent/10`) keep working.
+   */
   :root {
-    color-scheme: dark;
+    --background: 255 255 255; /* page canvas */
+    --surface: 248 250 252; /* slate-50  — tinted panels */
+    --card: 255 255 255; /* raised cards */
+    --subtle: 241 245 249; /* slate-100 — tracks & hovers */
+    --foreground: 15 23 42; /* slate-900 — body copy */
+    --muted: 100 116 139; /* slate-500 — secondary copy */
+    --border: 226 232 240; /* slate-200 — hairlines */
+
+    --accent: 3 105 161; /* sky-700 — 5.9:1 on white, 5.2:1 on --accent-soft */
+    --accent-foreground: 255 255 255;
+    --accent-soft: 224 242 254; /* sky-100 */
+
+    --secondary: 124 58 237; /* violet-600 */
+    --secondary-foreground: 255 255 255;
+    --secondary-soft: 237 233 254; /* violet-100 */
+
+    color-scheme: light;
   }
 
   * {
@@ -23,7 +44,12 @@
   }
 
   ::selection {
-    @apply bg-accent/30 text-foreground;
+    @apply bg-accent/20 text-foreground;
+  }
+
+  /* Keyboard focus ring — visible on every light surface. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-background;
   }
 
   /* Custom scrollbar */
@@ -32,12 +58,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #020617;
+    background: rgb(var(--surface));
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #38bdf8, #8b5cf6);
+    background: linear-gradient(180deg, #0369a1, #7c3aed);
     border-radius: 9999px;
-    border: 2px solid #020617;
+    border: 2px solid rgb(var(--surface));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #075985, #6d28d9);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -58,9 +87,9 @@
     @apply relative scroll-mt-24 py-20 sm:py-28;
   }
 
-  /* Gradient text helper */
+  /* Gradient text helper — both stops stay readable on white. */
   .text-gradient {
-    @apply bg-gradient-to-r from-accent via-sky-200 to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-accent via-sky-600 to-secondary bg-clip-text text-transparent;
   }
 
   .text-gradient-accent {
@@ -71,17 +100,22 @@
   .gradient-ring {
     background: conic-gradient(
       from 180deg,
-      #38bdf8,
-      #8b5cf6,
-      #38bdf8,
-      #8b5cf6,
-      #38bdf8
+      #0369a1,
+      #7c3aed,
+      #0369a1,
+      #7c3aed,
+      #0369a1
     );
   }
 
-  /* Glass surface */
+  /* Frosted surface used by the navbar and floating chips */
   .glass {
-    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+    @apply border border-border bg-card/80 backdrop-blur-xl;
+  }
+
+  /* Skip link — off-screen until focused by keyboard. */
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-glow transition-transform focus-visible:translate-y-0;
   }
 }
 

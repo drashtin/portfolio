@@ -9,8 +9,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Glass card that follows the cursor with a soft radial spotlight and a
- * gradient border glow on hover. Pointer math is throttled to rAF.
+ * Card that follows the cursor with a soft tinted spotlight and lifts on
+ * hover. Pointer math is throttled to rAF.
  */
 export function SpotlightCard({
   className,
@@ -35,15 +35,16 @@ export function SpotlightCard({
     });
   };
 
+  // Kept deliberately faint — a strong wash reads as dirt on a white card.
   const glowColor =
-    glow === "accent" ? "rgba(56,189,248,0.18)" : "rgba(139,92,246,0.18)";
+    glow === "accent" ? "rgba(3,105,161,0.07)" : "rgba(124,58,237,0.07)";
 
   return (
     <div
       ref={ref}
       onMouseMove={onMouseMove}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-white/10 bg-surface/60 p-px backdrop-blur-xl shadow-card transition-all duration-500 hover:border-white/20 hover:shadow-glow",
+        "group relative overflow-hidden rounded-2xl border border-border bg-card p-px shadow-card transition-all duration-500 hover:border-accent/30 hover:shadow-lift",
         className,
       )}
       style={

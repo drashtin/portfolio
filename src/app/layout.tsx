@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig, buildJsonLd, siteUrl } from "@/lib/seo";
 import { AnimatedBackground } from "@/components/common/animated-background";
 import { ScrollProgress } from "@/components/common/scroll-progress";
+import { MotionProvider } from "@/components/common/motion-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -57,10 +58,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -69,15 +70,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} dark`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
       <body className="relative min-h-screen font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
         />
-        <AnimatedBackground />
-        <ScrollProgress />
-        {children}
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <MotionProvider>
+          <AnimatedBackground />
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

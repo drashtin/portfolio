@@ -24,22 +24,22 @@ export function ProjectCard({ project, index, onOpen }: Props) {
           {/* preview band */}
           <div
             className={cn(
-              "relative mb-5 flex h-40 items-center justify-center overflow-hidden rounded-xl border border-white/10",
+              "relative mb-5 flex h-40 items-center justify-center overflow-hidden rounded-xl border border-border",
               isAccent
-                ? "bg-gradient-to-br from-accent/20 via-surface to-secondary/10"
-                : "bg-gradient-to-br from-secondary/20 via-surface to-accent/10",
+                ? "bg-gradient-to-br from-accent-soft via-surface to-secondary-soft"
+                : "bg-gradient-to-br from-secondary-soft via-surface to-accent-soft",
             )}
           >
             <div className="absolute inset-0 bg-grid-pattern bg-[size:24px_24px] opacity-40" />
-            <span className="font-mono text-5xl font-bold text-white/10">
+            <span className="font-mono text-5xl font-bold text-foreground/[0.08]">
               0{index + 1}
             </span>
             <div
               className={cn(
                 "absolute flex h-16 w-16 items-center justify-center rounded-2xl border backdrop-blur-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6",
                 isAccent
-                  ? "border-accent/40 bg-accent/15 text-accent"
-                  : "border-secondary/40 bg-secondary/15 text-secondary",
+                  ? "border-accent/25 bg-card/80 text-accent shadow-card"
+                  : "border-secondary/25 bg-card/80 text-secondary shadow-card",
               )}
             >
               <Folder className="h-7 w-7" />
@@ -62,7 +62,7 @@ export function ProjectCard({ project, index, onOpen }: Props) {
           </p>
 
           {project.highlight && (
-            <p className="mt-3 flex items-start gap-1.5 text-xs text-foreground/80">
+            <p className="mt-3 flex items-start gap-1.5 text-xs text-foreground/75">
               <Sparkle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
               {project.highlight}
             </p>

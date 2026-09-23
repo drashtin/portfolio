@@ -33,9 +33,9 @@ export function SectionHeading({
     >
       <motion.span
         variants={fadeUp}
-        className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent"
+        className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-glow" />
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
         {eyebrow}
       </motion.span>
       <motion.h2

@@ -24,7 +24,7 @@ export function Experience() {
 
         <div className="relative mx-auto mt-14 max-w-3xl">
           {/* vertical line */}
-          <div className="absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-accent via-secondary to-transparent sm:left-1/2 sm:-translate-x-1/2" />
+          <div className="absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-accent via-secondary to-border sm:left-1/2 sm:-translate-x-1/2" />
 
           <motion.div
             variants={staggerContainer(0.15)}
@@ -46,10 +46,10 @@ export function Experience() {
                 </span>
 
                 <div className="sm:w-1/2 sm:pr-10">
-                  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/60 p-6 backdrop-blur-xl shadow-card transition-all duration-300 hover:border-accent/30">
+                  <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-card transition-all duration-300 hover:border-accent/30 hover:shadow-lift">
                     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
                           <Briefcase className="h-5 w-5" />
                         </div>
                         <div>
@@ -77,7 +77,7 @@ export function Experience() {
 
                     <ul className="mt-4 flex flex-col gap-2">
                       {exp.highlights.map((h) => (
-                        <li key={h} className="flex gap-2 text-sm text-foreground/85">
+                        <li key={h} className="flex gap-2 text-sm text-foreground/80">
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                           <span>{h}</span>
                         </li>

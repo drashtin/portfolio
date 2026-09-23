@@ -20,7 +20,7 @@ export function BackToTop() {
             window.scrollTo({ top: 0, behavior: "smooth" })
           }
           aria-label="Back to top"
-          className="group fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-surface/80 text-foreground shadow-glow backdrop-blur-xl transition-colors hover:border-accent/40 hover:text-accent"
+          className="group fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-lift backdrop-blur-xl transition-colors hover:border-accent/40 hover:text-accent"
         >
           <ArrowUp className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
         </motion.button>

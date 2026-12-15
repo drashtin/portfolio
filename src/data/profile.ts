@@ -33,7 +33,7 @@ export const navLinks: NavLink[] = [
   { label: "Process", href: "#process" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
+  // { label: "Projects", href: "#projects" },
   { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ];

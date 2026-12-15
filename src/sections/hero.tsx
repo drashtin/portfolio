@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { Download, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { heroStats } from "@/data/stats";
@@ -64,11 +64,11 @@ export function Hero() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
+            {/* <Button asChild size="lg">
               <a href="#projects">
                 View Projects <ArrowRight className="h-4 w-4" />
               </a>
-            </Button>
+            </Button> */}
             <Button asChild size="lg" variant="outline">
               <a href={profile.resumeUrl} download>
                 <Download className="h-4 w-4" /> Download Resume

@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "#process",
     "#skills",
     "#experience",
-    "#projects",
+    // "#projects",
     "#github",
     "#contact",
   ];

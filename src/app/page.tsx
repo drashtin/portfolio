@@ -6,7 +6,7 @@ import { About } from "@/sections/about";
 import { Process } from "@/sections/process";
 import { Skills } from "@/sections/skills";
 import { Experience } from "@/sections/experience";
-import { Projects } from "@/sections/projects";
+// import { Projects } from "@/sections/projects";
 import { GitHubShowcase } from "@/sections/github-showcase";
 import { Contact } from "@/sections/contact";
 import { getGitHubData } from "@/lib/github";
@@ -26,7 +26,7 @@ export default async function HomePage() {
         <Process />
         <Skills />
         <Experience />
-        <Projects />
+        {/* <Projects /> */}
         <GitHubShowcase data={githubData} />
         <Contact />
       </main>
